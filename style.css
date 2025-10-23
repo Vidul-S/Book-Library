@@ -1,0 +1,240 @@
+/*-------------------------------------
+  Variables for Consistent Theme
+--------------------------------------*/
+:root {
+  --primary-color: #4CAF50;
+  --secondary-color: #007bff;
+  --bg-color: #f0f2f5;
+  --card-bg: #ffffff;
+  --text-color: #333333;
+  --accent-color: #ff9800;
+  --danger-color: #f44336;
+  --success-color: #4caf50;
+  --hover-opacity: 0.85;
+}
+
+/*-------------------------------------
+  Global Styles
+--------------------------------------*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 30px 10px;
+}
+
+/*-------------------------------------
+  Container / Card Styles
+--------------------------------------*/
+.container, .login-container {
+  background-color: var(--card-bg);
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  width: 400px;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.container:hover, .login-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+/*-------------------------------------
+  Headings
+--------------------------------------*/
+h1 {
+  margin-bottom: 20px;
+  font-size: 26px;
+  color: var(--primary-color);
+}
+
+/*-------------------------------------
+  Paragraphs / Info Text
+--------------------------------------*/
+p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #555;
+}
+
+/*-------------------------------------
+  Input Fields
+--------------------------------------*/
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+/*-------------------------------------
+  Buttons
+--------------------------------------*/
+button {
+  width: 95%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  opacity: var(--hover-opacity);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Back Button */
+.back-btn {
+  background-color: var(--secondary-color);
+}
+
+.back-btn:hover {
+  background-color: #0056b3;
+  opacity: 1;
+}
+
+/*-------------------------------------
+  Table Styles
+--------------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+th {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tr:hover {
+  background-color: #e0f7fa;
+}
+
+/*-------------------------------------
+  Action Buttons for Admin
+--------------------------------------*/
+.action-btn {
+  padding: 6px 10px;
+  margin: 2px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.increase-btn { background-color: var(--success-color); }
+.increase-btn:hover { background-color: #45a049; }
+
+.decrease-btn { background-color: var(--danger-color); }
+.decrease-btn:hover { background-color: #da190b; }
+
+.delete-btn { background-color: var(--accent-color); }
+.delete-btn:hover { background-color: #e68900; }
+
+/*-------------------------------------
+  Search Bar
+--------------------------------------*/
+#searchBar {
+  width: 50%;
+  padding: 12px;
+  margin: 20px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+#searchBar:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+/*-------------------------------------
+  Message Display
+--------------------------------------*/
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/*-------------------------------------
+  Responsive Design
+--------------------------------------*/
+@media screen and (max-width: 768px) {
+  .container, .login-container {
+    width: 90%;
+    padding: 20px;
+  }
+  #searchBar {
+    width: 90%;
+  }
+  table, th, td {
+    font-size: 12px;
+  }
+}
+
+/* Button row below table */
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.button-row button {
+  width: 150px;
+}
+

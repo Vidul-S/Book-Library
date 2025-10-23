@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library - User</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Library Books</h1>
+
+    <!-- Search Box -->
+    <input type="text" id="searchBar" placeholder="Search by title, author, or genre">
+
+    <!-- Table -->
+    <table id="bookTable">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Year</th>
+          <th>Genre</th>
+          <th>Quantity</th>
+          <th>Stack Available</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <!-- Back Button below table -->
+    <div class="button-row">
+      <button onclick="window.location.href='index.html'">Back</button>
+    </div>
+  </div>
+
+  <script>
+    async function loadBooks(query="") {
+      let url = "/books";
+      if(query) url = "/search?query=" + encodeURIComponent(query);
+      const res = await fetch(url);
+      const books = await res.json();
+      const tbody = document.querySelector("#bookTable tbody");
+      tbody.innerHTML = "";
+      books.forEach((book, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${index+1}</td>
+          <td>${book.title}</td>
+          <td>${book.author}</td>
+          <td>${book.year}</td>
+          <td>${book.genre}</td>
+          <td>${book.quantity}</td>
+          <td>${book.quantity>0?"Available":"Out of Stock"}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    document.getElementById("searchBar").addEventListener("input", (e)=>loadBooks(e.target.value));
+    window.onload = ()=>loadBooks();
+  </script>
+</body>
+</html>

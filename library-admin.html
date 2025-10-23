@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library - Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Admin Library Management</h1>
+  <input type="text" id="searchBar" placeholder="Search by title, author, or genre">
+  <table id="bookTable">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Year</th>
+        <th>Genre</th>
+        <th>Quantity</th>
+        <th>Stack Available</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <button onclick="window.location.href='add-book.html'" class="back-btn">Add New Book</button>
+  <button onclick="window.location.href='index.html'" class="back-btn">Logout</button>
+  <div id="message"></div>
+
+  <script>
+    async function loadBooks(query="") {
+      let url = "/books";
+      if(query) url = "/search?query=" + encodeURIComponent(query);
+      const res = await fetch(url);
+      const books = await res.json();
+      const tbody = document.querySelector("#bookTable tbody");
+      tbody.innerHTML = "";
+      books.forEach((book, index)=>{
+        const row=document.createElement("tr");
+        row.innerHTML=`
+          <td>${index+1}</td>
+          <td>${book.title}</td>
+          <td>${book.author}</td>
+          <td>${book.year}</td>
+          <td>${book.genre}</td>
+          <td>${book.quantity}</td>
+          <td>${book.quantity>0?"Available":"Out of Stock"}</td>
+          <td>
+            <button class="action-btn increase-btn" onclick="updateQuantity('${book.title}','increase')">➕</button>
+            <button class="action-btn decrease-btn" onclick="updateQuantity('${book.title}','decrease')">➖</button>
+            <button class="action-btn delete-btn" onclick="deleteBook('${book.title}')">🗑️</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    async function updateQuantity(title, action){
+      const endpoint = action==="increase"?"/increaseQuantity":"/decreaseQuantity";
+      const res = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title})});
+      const data = await res.json();
+      document.getElementById("message").textContent = data.message;
+      loadBooks(document.getElementById("searchBar").value);
+    }
+
+    async function deleteBook(title){
+      const res = await fetch("/deleteBook",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title})});
+      const data = await res.json();
+      document.getElementById("message").textContent = data.message;
+      loadBooks(document.getElementById("searchBar").value);
+    }
+
+    document.getElementById("searchBar").addEventListener("input", (e)=>loadBooks(e.target.value));
+    window.onload=()=>loadBooks();
+  </script>
+</body>
+</html>
